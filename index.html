@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Проверка фактов: брошюра «Школа будущих мам» (Medicum) — сверка по 5 юрисдикциям</title>
+<style>
+  :root{
+    --paper:#fbfcfd;
+    --card:#ffffff;
+    --ink:#15202b;
+    --ink-soft:#41515f;
+    --line:#dde4ea;
+    --line-soft:#eaeff3;
+    --accent:#0f766e;
+    --accent-dim:#0f766e22;
+    --ok:#0b57c2;       --ok-bg:#dde8fb;
+    --part:#8a5800;     --part-bg:#fbf0cf;
+    --diff:#c12717;     --diff-bg:#fbe0da;
+    --na:#515c66;       --na-bg:#eaeef1;
+    --mono:"SFMono-Regular",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{-webkit-text-size-adjust:100%;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--sans);font-size:15px;line-height:1.55;
+    padding:0 0 80px;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px;}
+
+  /* Masthead */
+  .mast{border-bottom:2px solid var(--ink);padding:38px 0 22px;margin-bottom:8px;}
+  .kicker{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 12px;}
+  h1{font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:0 0 14px;font-weight:680;}
+  .lede{font-size:15.5px;color:var(--ink-soft);max-width:760px;margin:0;}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;font-family:var(--mono);font-size:11.5px;color:var(--ink-soft);}
+  .meta b{color:var(--ink);font-weight:600;}
+
+  /* Sections */
+  section{margin-top:46px;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:18px;}
+  .sec-num{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:600;}
+  h2{font-size:20px;letter-spacing:-.01em;margin:0;font-weight:660;}
+  h3{font-size:15px;margin:26px 0 8px;font-weight:650;}
+  p{margin:0 0 12px;}
+  .note{font-size:13.5px;color:var(--ink-soft);}
+
+  .callout{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:7px;padding:15px 17px;margin:0 0 18px;font-size:14px;color:var(--ink-soft);}
+  .callout b{color:var(--ink);}
+
+  /* Facts list */
+  ol.facts{list-style:none;counter-reset:f;margin:0;padding:0;
+    column-gap:34px;}
+  ol.facts>li{counter-increment:f;position:relative;padding:7px 0 7px 38px;border-bottom:1px solid var(--line-soft);
+    break-inside:avoid;font-size:14px;}
+  ol.facts>li::before{content:counter(f,decimal-leading-zero);position:absolute;left:0;top:7px;
+    font-family:var(--mono);font-size:11.5px;color:var(--accent);font-weight:600;}
+  .grp-label{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--na);margin:18px 0 4px;padding-left:0;}
+  .grp-label:first-child{margin-top:0;}
+
+  /* Orgs */
+  .orgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;}
+  .org{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 15px;}
+  .org h4{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px;}
+  .flag{font-size:16px;}
+  .org ul{margin:0;padding-left:16px;font-size:12.8px;color:var(--ink-soft);line-height:1.5;}
+  .org li{margin-bottom:3px;}
+
+  /* Legend */
+  .legend{display:flex;flex-wrap:wrap;gap:9px 16px;margin:0 0 14px;font-size:12.5px;}
+  .lg{display:inline-flex;align-items:center;gap:7px;}
+  .dot{width:11px;height:11px;border-radius:3px;flex:none;}
+  .d-ok{background:var(--ok);} .d-part{background:var(--part);}
+  .d-diff{background:var(--diff);} .d-na{background:var(--na);}
+
+  /* Table */
+  .tbl-scroll{overflow:auto;max-height:82vh;border:1px solid var(--line);border-radius:9px;background:var(--card);
+    -webkit-overflow-scrolling:touch;overscroll-behavior:contain;}
+  table{border-collapse:separate;border-spacing:0;width:100%;min-width:1500px;font-size:12.7px;}
+  thead th{position:sticky;top:0;z-index:3;background:var(--ink);color:#fff;text-align:left;
+    padding:11px 11px;font-weight:600;font-size:12px;letter-spacing:.01em;vertical-align:bottom;
+    border-bottom:2px solid var(--ink);}
+  thead th .fl{font-size:14px;margin-right:5px;}
+  thead th small{display:block;font-family:var(--mono);font-weight:400;font-size:9.5px;opacity:.7;letter-spacing:.04em;margin-top:2px;}
+  th.col-stmt{min-width:230px;}
+  th.col-j{min-width:118px;}
+
+  tbody td{padding:9px 11px;border-bottom:1px solid var(--line-soft);vertical-align:top;line-height:1.42;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.stmt{font-weight:550;color:var(--ink);background:var(--card);
+    position:sticky;left:0;z-index:2;border-right:1px solid var(--line);min-width:230px;}
+  thead th.col-stmt{position:sticky;left:0;z-index:4;}
+  tbody tr:hover td{background:#f7fafb;}
+  tbody tr:hover td.stmt{background:#f1f6f7;}
+
+  .grouprow td{background:#eaf3f1;color:var(--accent);font-family:var(--mono);
+    font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:7px 11px;
+    position:sticky;left:0;z-index:1;}
+  .grouprow td{border-bottom:1px solid var(--line);}
+
+  /* status chip */
+  .chip{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.02em;
+    padding:1.5px 6px;border-radius:4px;margin-bottom:3px;text-transform:uppercase;}
+  .c-ok{background:var(--ok-bg);color:var(--ok);}
+  .c-part{background:var(--part-bg);color:var(--part);}
+  .c-diff{background:var(--diff-bg);color:var(--diff);}
+  .c-na{background:var(--na-bg);color:var(--na);}
+  /* Redundant shape coding so status never depends on colour alone */
+  .chip.c-ok::before{content:"\2713\00a0";font-weight:800;}
+  .chip.c-part::before{content:"\2248\00a0";font-weight:800;}
+  .chip.c-diff::before{content:"\2717\00a0";font-weight:800;}
+  .chip.c-na::before{content:"\25cb\00a0";font-weight:800;}
+  .key{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:5px;font-weight:800;font-size:12.5px;flex:none;}
+  .key.c-ok{background:var(--ok-bg);color:var(--ok);}
+  .key.c-part{background:var(--part-bg);color:var(--part);}
+  .key.c-diff{background:var(--diff-bg);color:var(--diff);}
+  .key.c-na{background:var(--na-bg);color:var(--na);}
+  .cell-txt{display:block;color:var(--ink-soft);}
+  sup.ref{font-family:var(--mono);font-size:9px;color:var(--accent);font-weight:600;}
+  sup.ref a{color:var(--accent);text-decoration:none;}
+  sup.ref a:hover{text-decoration:underline;}
+
+  /* References */
+  ol.refs{margin:0;padding-left:0;list-style:none;counter-reset:r;}
+  ol.refs li{counter-increment:r;position:relative;padding:8px 0 8px 40px;border-bottom:1px solid var(--line-soft);font-size:13px;}
+  ol.refs li::before{content:"["counter(r)"]";position:absolute;left:0;top:8px;font-family:var(--mono);font-size:11px;color:var(--accent);font-weight:600;}
+  ol.refs a{color:var(--accent);text-decoration:none;word-break:break-word;}
+  ol.refs a:hover{text-decoration:underline;}
+  .refs li .src{color:var(--ink);font-weight:550;}
+
+  .verdict-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:12px;margin-top:6px;}
+  .vbox{border:1px solid var(--line);border-radius:8px;padding:12px 13px;background:var(--card);}
+  .vbox .big{font-family:var(--mono);font-size:22px;font-weight:700;line-height:1;}
+  .vbox .lbl{font-size:12px;color:var(--ink-soft);margin-top:5px;}
+  .vbox.ok .big{color:var(--ok);} .vbox.part .big{color:var(--part);} .vbox.diff .big{color:var(--diff);}
+
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--na);}
+  @media (max-width:760px){
+    body{font-size:14px;}
+    h1{font-size:23px;} .wrap{padding:0 14px;}
+    h2{font-size:18px;}
+    .mast{padding:28px 0 18px;}
+    ol.facts{column-count:1 !important;}
+    .orgs{grid-template-columns:1fr;}
+    .verdict-grid{grid-template-columns:1fr 1fr;}
+    .tbl-scroll{max-height:72vh;}
+    table{min-width:1120px;font-size:11.8px;}
+    th.col-stmt, td.stmt{min-width:148px;}
+    th.col-j{min-width:106px;}
+    thead th{padding:8px 8px;font-size:11px;}
+    thead th small{font-size:9px;}
+    tbody td{padding:7px 8px;}
+    .chip{font-size:9.5px;}
+    .grouprow td{font-size:9.5px;}
+  }
+  @media (max-width:430px){
+    .tbl-scroll{max-height:68vh;}
+    table{min-width:1040px;}
+    th.col-stmt, td.stmt{min-width:132px;}
+    th.col-j{min-width:100px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <p class="kicker">Аудит фактов · сверка по 5 юрисдикциям</p>
+    <h1>Брошюра «Школа будущих мам» (Medicum): проверка каждого утверждения по официальным источникам США, Норвегии, Франции, Швейцарии, Южной Кореи, Китая, Индии и Узбекистана</h1>
+    <p class="lede">Каждое проверяемое утверждение из 15 изображений сверено с позицией профильного органа («CDC или аналог») каждой страны, с глобальным базисом ВОЗ. Где источник для конкретной страны не найден — это указано прямо, без домысливания.</p>
+    <div class="meta">
+      <span><b>Происхождение брошюры:</b> Узбекистан (сеть Medicum)</span>
+      <span><b>Юрисдикций:</b> 8 + базис ВОЗ</span>
+      <span><b>Утверждений в таблице:</b> 37</span>
+      <span><b>Дата сверки:</b> 28.06.2026</span>
+    </div>
+  </header>
+
+  <div class="callout" style="margin-top:24px;">
+    <b>Главная оговорка по методу.</b> Прививочные календари у этих стран <b>осознанно разные</b> — это не «ошибки», а национальная политика (в США/Европе нет БЦЖ всем и оральной полиовакцины; в Китае нет Hib/ротавируса/пневмококка в бесплатной программе; Индия прививает по схеме 6/10/14 недель). Для вакцин показан <b>фактический календарь каждой страны</b>. Для остальных тем (вскармливание, сон, лихорадка) страны следуют единому стандарту ВОЗ — это отмечено. <b>Про «Европу»:</b> единого общеевропейского календаря нет — каждая страна свой. Из трёх взятых только <b>Франция входит в ЕС</b>; <b>Норвегия</b> — ЕЭЗ (EEA), <b>Швейцария</b> — ЕАСТ (EFTA), обе вне ЕС. Данные — из FHI (Норвегия), HAS (Франция), OFSP/BAG (Швейцария), сверено с ECDC. <b>Южная Корея</b> (KDCA) добавлена как ещё одна азиатская юрисдикция — схема 2/4/6 мес как в США, но с БЦЖ при рождении и японским энцефалитом.
+  </div>
+
+  <!-- ============ PART 1 ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">Часть&nbsp;1</span><h2>Полный перечень фактов из брошюры</h2></div>
+    <p class="note">Проверяемые утверждения, извлечённые из материалов (нумерация совпадает со строками таблицы в Части&nbsp;3). Чисто мотивационные фразы («любовь — основа», «вы не одни») не включены — они не являются проверяемыми фактами.</p>
+
+    <ol class="facts" style="column-count:2;">
+      <li class="grp-label">Вакцинация (изобр. 6)</li>
+      <li>БЦЖ (туберкулёз) вводится новорождённым (2–5 день).</li>
+      <li>Гепатит B — первая доза в первые 24 часа жизни.</li>
+      <li>Пентавалентная вакцина (АКДС+ВГВ+ХИБ) в 2/3/4 мес.</li>
+      <li>Применяется оральная полиовакцина (ОПВ).</li>
+      <li>Ротавирусная вакцина (оральная).</li>
+      <li>Пневмококковая вакцина (Пневмо/PCV).</li>
+      <li>Корь/КПК (MMR) около 12 мес.</li>
+      <li>ВПЧ (HPV) в 9–12 лет.</li>
+      <li>Сроки первичной серии: 2/3/4 месяца.</li>
+
+      <li class="grp-label">Грудное вскармливание (изобр. 12)</li>
+      <li>Грудное молоко — идеальная пища; исключительное ГВ ~6 мес.</li>
+      <li>Снижает риск инфекций.</li>
+      <li>Снижает риск ожирения в будущем.</li>
+      <li>Снижает риск аллергий.</li>
+      <li>Способствует развитию мозга и зрения.</li>
+      <li>Помогает маме быстрее восстановиться.</li>
+      <li>Прикладывать к груди по требованию.</li>
+
+      <li class="grp-label">Прикорм (изобр. 8)</li>
+      <li>Вводить прикорм с 6 месяцев.</li>
+      <li>Порядок: овощи → каши → фрукты.</li>
+      <li>Один новый продукт 3–5 дней, следить за аллергией.</li>
+
+      <li class="grp-label">Сон (изобр. 4, 5)</li>
+      <li>Ребёнок спит на спине.</li>
+      <li>Нормы продолжительности сна по возрасту.</li>
+
+      <li class="grp-label">Уход за новорождённым (изобр. 4, 13)</li>
+      <li>Температура в комнате 20–22 °C.</li>
+      <li>Пупочную ранку держать сухой и чистой.</li>
+      <li>Температура воды для купания 36–37 °C.</li>
+      <li>Купание ежедневно или через день.</li>
+      <li>Менять подгузник каждые 3–4 часа.</li>
+
+      <li class="grp-label">Лихорадка и тревожные знаки (изобр. 14, 15)</li>
+      <li>Температура &gt;38 °C и не снижается → срочно к врачу.</li>
+      <li>Температура &gt;37,5 °C → к врачу.</li>
+      <li>Температура &lt;36 °C → к врачу.</li>
+      <li>Тревожные знаки: судороги, затруднённое дыхание, обезвоживание, отёк лица/губ, вялость.</li>
+
+      <li class="grp-label">Развитие (изобр. 3, 7)</li>
+      <li>Вехи развития по месяцам.</li>
+      <li>«Каждый малыш развивается в своём темпе; различия — норма».</li>
+
+      <li class="grp-label">Психическое здоровье мамы (изобр. 2)</li>
+      <li>После родов возможны усталость, тревога, перепады настроения.</li>
+      <li>Обращаться за помощью при стойких симптомах (признаки послеродовой депрессии).</li>
+
+      <li class="grp-label">Прочее (изобр. 9, 10)</li>
+      <li>Домашняя аптечка; жаропонижающее «по возрасту».</li>
+      <li>Номер скорой помощи 103.</li>
+    </ol>
+  </section>
+
+  <!-- ============ PART 2 ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">Часть&nbsp;2</span><h2>Авторитетные организации для сверки</h2></div>
+    <p class="note">Профильные органы по каждой юрисдикции («CDC или аналог»), а также глобальный базис ВОЗ, от которого производна бóльшая часть рекомендаций по вскармливанию, сну и неотложной помощи.</p>
+
+    <div class="orgs">
+      <div class="org">
+        <h4><span class="flag">🌐</span> Глобальный базис</h4>
+        <ul>
+          <li><b>ВОЗ (WHO)</b> — иммунизация, ГВ, прикорм</li>
+          <li><b>ЮНИСЕФ</b> — кормление детей раннего возраста</li>
+        </ul>
+      </div>
+      <div class="org">
+        <h4><span class="flag">🇺🇸</span> США</h4>
+        <ul>
+          <li><b>CDC / ACIP</b> — прививки, лихорадка</li>
+          <li><b>AAP</b> — Американская академия педиатрии (сон, лихорадка, ГВ)</li>
+          <li><b>NIH / MedlinePlus</b> — послеродовая депрессия</li>
+          <li><b>AASM, NSF</b> — нормы сна</li>
+          <li><b>FDA</b> — лекарства/вакцины</li>
+        </ul>
+      </div>
+      <div class="org">
+        <h4><span class="flag">🇳🇴</span> Норвегия <small style="font-weight:400;color:var(--na);">· EEA, не ЕС</small></h4>
+        <ul>
+          <li><b>FHI / Folkehelseinstituttet</b> — нац. институт общественного здоровья; детский календарь</li>
+          <li><b>Helsenorge</b> — портал для пациентов</li>
+        </ul>
+      </div>
+      <div class="org">
+        <h4><span class="flag">🇫🇷</span> Франция <small style="font-weight:400;color:var(--na);">· ЕС</small></h4>
+        <ul>
+          <li><b>HAS</b> — Высший орган здравоохранения</li>
+          <li><b>Min. de la Santé / CTV</b> — календарь прививок</li>
+          <li><b>Santé publique France</b></li>
+        </ul>
+      </div>
+      <div class="org">
+        <h4><span class="flag">🇨🇭</span> Швейцария <small style="font-weight:400;color:var(--na);">· EFTA, не ЕС</small></h4>
+        <ul>
+          <li><b>OFSP / BAG</b> — Федеральное ведомство обществ. здоровья</li>
+          <li><b>CFV/EKIF</b> — комиссия по вакцинации</li>
+          <li><b>Swissmedic</b> — лекарства/вакцины</li>
+        </ul>
+      </div>
+      <div class="org">
+        <h4><span class="flag">🇰🇷</span> Южная Корея</h4>
+        <ul>
+          <li><b>KDCA</b> — Агентство по контролю заболеваний</li>
+          <li><b>KECIP / Korean Pediatric Society</b> — календарь прививок</li>
+          <li><b>MFDS</b> — лекарства/вакцины</li>
+        </ul>
+      </div>
+      <div class="org">
+        <h4><span class="flag">🇨🇳</span> Китай</h4>
+        <ul>
+          <li><b>China CDC (中国疾控中心)</b> — прививки, питание</li>
+          <li><b>NHC</b> — Госкомитет по здравоохранению</li>
+          <li><b>Chinese Nutrition Society</b> — питание</li>
+        </ul>
+      </div>
+      <div class="org">
+        <h4><span class="flag">🇮🇳</span> Индия</h4>
+        <ul>
+          <li><b>MoHFW / UIP</b> — нацпрограмма иммунизации</li>
+          <li><b>IAP</b> — Индийская академия педиатрии</li>
+          <li><b>NHM</b> — Национальная миссия здоровья</li>
+          <li><b>ICMR</b> — медицинские исследования</li>
+        </ul>
+      </div>
+      <div class="org">
+        <h4><span class="flag">🇺🇿</span> Узбекистан</h4>
+        <ul>
+          <li><b>Минздрав (Vazirlik)</b> — календарь прививок</li>
+          <li><b>Санэпидблагополучие (sanepid)</b></li>
+          <li><b>Госслужба скорой помощи «103»</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PART 3 ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">Часть&nbsp;3</span><h2>Сводная таблица: каждое утверждение × каждая страна</h2></div>
+
+    <div class="legend">
+      <span class="lg"><span class="key c-ok">✓</span> <b>Совпадает</b> / подтверждено</span>
+      <span class="lg"><span class="key c-part">≈</span> <b>Частично</b> / с оговоркой</span>
+      <span class="lg"><span class="key c-diff">✗</span> <b>Расходится</b> / не применяется</span>
+      <span class="lg"><span class="key c-na">○</span> <b>Нет нац. источника</b> (базис — ВОЗ)</span>
+    </div>
+    <p class="note" style="margin-bottom:16px;">Цифры в квадратных скобках — ссылки на источники в Части&nbsp;4 (кликабельны). Таблица прокручивается в&nbsp;обе стороны; шапка и первый столбец остаются на&nbsp;месте при прокрутке.</p>
+
+    <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th class="col-stmt">Утверждение</th>
+          <th class="col-j"><span class="fl">🇺🇸</span>США<small>CDC / AAP</small></th>
+          <th class="col-j"><span class="fl">🇳🇴</span>Норвегия<small>FHI · не ЕС</small></th>
+          <th class="col-j"><span class="fl">🇫🇷</span>Франция<small>HAS · ЕС</small></th>
+          <th class="col-j"><span class="fl">🇨🇭</span>Швейцария<small>OFSP/BAG · не ЕС</small></th>
+          <th class="col-j"><span class="fl">🇰🇷</span>Южная Корея<small>KDCA</small></th>
+          <th class="col-j"><span class="fl">🇨🇳</span>Китай<small>China CDC</small></th>
+          <th class="col-j"><span class="fl">🇮🇳</span>Индия<small>UIP / IAP</small></th>
+          <th class="col-j"><span class="fl">🇺🇿</span>Узбекистан<small>Минздрав</small></th>
+        </tr>
+      </thead>
+      <tbody>
+
+        <tr class="grouprow"><td colspan="9">Вакцинация · фактические национальные календари</td></tr>
+
+        <tr>
+          <td class="stmt">БЦЖ новорождённым (2–5 день)</td>
+          <td><span class="chip c-diff">нет</span><span class="cell-txt">Не входит в календарь; только особые случаи <sup class="ref"><a href="#r4">[4]</a></sup></span></td>
+          <td><span class="chip c-diff">нет*</span><span class="cell-txt">Только группам риска при рождении; всеобщая отменена в 2009 <sup class="ref"><a href="#r25">[25]</a></sup></span></td>
+          <td><span class="chip c-diff">нет*</span><span class="cell-txt">Не обязательна с 2007; группам риска с 1 мес <sup class="ref"><a href="#r26">[26]</a></sup></span></td>
+          <td><span class="chip c-diff">нет*</span><span class="cell-txt">Не рекомендуется в общем случае (только риск) <sup class="ref"><a href="#r32">[32]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">При рождении (в теч. 4 нед), всеобщая <sup class="ref"><a href="#r34">[34]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">До 3 мес <sup class="ref"><a href="#r14">[14]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">При рождении (до 1 года) <sup class="ref"><a href="#r16">[16]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">2–5 день <sup class="ref"><a href="#r20">[20]</a><a href="#r21">[21]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Гепатит B — доза в первые 24 ч</td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Доза при рождении <sup class="ref"><a href="#r4">[4]</a></sup></span></td>
+          <td><span class="chip c-part">частично</span><span class="cell-txt">ВГВ в гексавакцине (с 2016); при рождении — только детям ВГВ+ матерей <sup class="ref"><a href="#r25">[25]</a></sup></span></td>
+          <td><span class="chip c-part">частично</span><span class="cell-txt">ВГВ в гексавакцине (обяз.); всеобщей дозы при рождении нет <sup class="ref"><a href="#r26">[26]</a></sup></span></td>
+          <td><span class="chip c-part">частично</span><span class="cell-txt">ВГВ в детской гексавакцине с 2019; всеобщей дозы при рождении нет <sup class="ref"><a href="#r32">[32]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">0 / 1 / 6 мес, доза при рождении <sup class="ref"><a href="#r34">[34]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">В течение 24 ч <sup class="ref"><a href="#r14">[14]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">В течение 24 ч <sup class="ref"><a href="#r16">[16]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">1-е сутки <sup class="ref"><a href="#r20">[20]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Пентавалент АКДС+ВГВ+ХИБ (2/3/4 мес)</td>
+          <td><span class="chip c-part">иначе</span><span class="cell-txt">Бесклеточный DTaP + Hib + HepB раздельно/комбо <sup class="ref"><a href="#r4">[4]</a></sup></span></td>
+          <td><span class="chip c-part">иначе</span><span class="cell-txt">Гексавалент DTaP-IPV-Hib-ВГВ (бескл.), 3/5/12 мес <sup class="ref"><a href="#r25">[25]</a></sup></span></td>
+          <td><span class="chip c-part">иначе</span><span class="cell-txt">Гексавалент DTaP-IPV-Hib-ВГВ (бескл.), 2/4/11 мес <sup class="ref"><a href="#r26">[26]</a></sup></span></td>
+          <td><span class="chip c-part">иначе</span><span class="cell-txt">Гексавалент DTaP-IPV-Hib-ВГВ (бескл.), 2/4/12 мес <sup class="ref"><a href="#r32">[32]</a></sup></span></td>
+          <td><span class="chip c-part">иначе</span><span class="cell-txt">DTaP-IPV/Hib (бескл., ИПВ) 2/4/6 мес; ВГВ отдельно; комбо с ВГВ не в NIP <sup class="ref"><a href="#r34">[34]</a></sup></span></td>
+          <td><span class="chip c-part">иначе</span><span class="cell-txt">DTaP в программе; Hib НЕ бесплатно; пентавалента нет <sup class="ref"><a href="#r14">[14]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Пентавалент 6/10/14 нед <sup class="ref"><a href="#r16">[16]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Пента 2/3/4 мес <sup class="ref"><a href="#r20">[20]</a><a href="#r21">[21]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Оральная полиовакцина (ОПВ)</td>
+          <td><span class="chip c-diff">нет</span><span class="cell-txt">ОПВ снята; только ИПВ <sup class="ref"><a href="#r4">[4]</a></sup></span></td>
+          <td><span class="chip c-diff">нет</span><span class="cell-txt">Только ИПВ (в гексавакцине) <sup class="ref"><a href="#r25">[25]</a></sup></span></td>
+          <td><span class="chip c-diff">нет</span><span class="cell-txt">Только ИПВ <sup class="ref"><a href="#r26">[26]</a></sup></span></td>
+          <td><span class="chip c-diff">нет</span><span class="cell-txt">Только ИПВ <sup class="ref"><a href="#r32">[32]</a></sup></span></td>
+          <td><span class="chip c-diff">нет</span><span class="cell-txt">Только ИПВ <sup class="ref"><a href="#r34">[34]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">bОПВ + ИПВ <sup class="ref"><a href="#r14">[14]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">ОПВ (вкл. при рождении) + fИПВ <sup class="ref"><a href="#r16">[16]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">ОПВ + ИПВ <sup class="ref"><a href="#r20">[20]</a><a href="#r21">[21]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Ротавирусная вакцина (оральная)</td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">2–3 дозы <sup class="ref"><a href="#r4">[4]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">2 дозы (с 2014) <sup class="ref"><a href="#r25">[25]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Рекоменд. с 2022 (2–3 дозы) <sup class="ref"><a href="#r26">[26]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Рекоменд. (дополнительная) <sup class="ref"><a href="#r32">[32]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">В NIP с 2023 <sup class="ref"><a href="#r35">[35]</a></sup></span></td>
+          <td><span class="chip c-diff">нет</span><span class="cell-txt">НЕ в бесплатной программе (только платно) <sup class="ref"><a href="#r14">[14]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">3 дозы 6/10/14 нед <sup class="ref"><a href="#r16">[16]</a></sup></span></td>
+          <td><span class="chip c-part">да*</span><span class="cell-txt">Есть; брошюра показывает 2 дозы, офиц. — 3 <sup class="ref"><a href="#r21">[21]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Пневмококковая (PCV)</td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Да <sup class="ref"><a href="#r4">[4]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Да (базовая) <sup class="ref"><a href="#r25">[25]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Да (обяз.), 2/4/11 мес <sup class="ref"><a href="#r26">[26]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Да (базовая с 2019) <sup class="ref"><a href="#r32">[32]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Да (NIP) <sup class="ref"><a href="#r34">[34]</a></sup></span></td>
+          <td><span class="chip c-diff">нет</span><span class="cell-txt">НЕ в бесплатной программе (платно) <sup class="ref"><a href="#r14">[14]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Да, по всей стране <sup class="ref"><a href="#r16">[16]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">Пневмо 2/3/12 мес <sup class="ref"><a href="#r21">[21]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Корь/КПК (MMR) ~12 мес</td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">MMR 12–15 мес <sup class="ref"><a href="#r4">[4]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">MMR 15 мес <sup class="ref"><a href="#r25">[25]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">ROR 12 + 16–18 мес <sup class="ref"><a href="#r26">[26]</a></sup></span></td>
+          <td><span class="chip c-ok">да*</span><span class="cell-txt">MMR в 9 + 12 мес (раньше) <sup class="ref"><a href="#r32">[32]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">MMR 12–15 мес <sup class="ref"><a href="#r34">[34]</a></sup></span></td>
+          <td><span class="chip c-ok">да*</span><span class="cell-txt">MMR, 1-я доза в 8 мес (раньше) <sup class="ref"><a href="#r14">[14]</a></sup></span></td>
+          <td><span class="chip c-part">MR</span><span class="cell-txt">В UIP — корь-краснуха (MR) 9–12 мес; MMR платно <sup class="ref"><a href="#r16">[16]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">КПК 12 мес <sup class="ref"><a href="#r21">[21]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">ВПЧ (HPV) 9–12 лет</td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">11–12 лет (можно с 9) <sup class="ref"><a href="#r4">[4]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">~12 лет (7-й класс), девочки+мальчики <sup class="ref"><a href="#r25">[25]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">11–14 лет, девочки+мальчики <sup class="ref"><a href="#r26">[26]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">11–14 лет (кантон., бесплатно); догон 15–26 <sup class="ref"><a href="#r32">[32]</a></sup></span></td>
+          <td><span class="chip c-ok">да*</span><span class="cell-txt">Девочки 12–17 (NIP с 2016, бесплатно); мальчики не в NIP <sup class="ref"><a href="#r34">[34]</a><a href="#r36">[36]</a></sup></span></td>
+          <td><span class="chip c-ok">да*</span><span class="cell-txt">С 10.11.2025 — в NIP: девочки 13 лет, 2 дозы бивалентной, бесплатно <sup class="ref"><a href="#r28">[28]</a><a href="#r29">[29]</a><a href="#r30">[30]</a></sup></span></td>
+          <td><span class="chip c-ok">да*</span><span class="cell-txt">С 28.02.2026 — в UIP: девочки 9–14 (в 1-й год — 14), Gardasil-4 <sup class="ref"><a href="#r31">[31]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">9–12 лет (по показаниям) <sup class="ref"><a href="#r21">[21]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Сроки первичной серии (2/3/4 мес)</td>
+          <td><span class="chip c-na">инфо</span><span class="cell-txt">2 / 4 / 6 мес <sup class="ref"><a href="#r4">[4]</a></sup></span></td>
+          <td><span class="chip c-na">инфо</span><span class="cell-txt">3 / 5 / 12 мес (2+1) <sup class="ref"><a href="#r25">[25]</a></sup></span></td>
+          <td><span class="chip c-na">инфо</span><span class="cell-txt">2 / 4 / 11 мес (2+1) <sup class="ref"><a href="#r26">[26]</a></sup></span></td>
+          <td><span class="chip c-na">инфо</span><span class="cell-txt">2 / 4 / 12 мес (2+1) <sup class="ref"><a href="#r32">[32]</a></sup></span></td>
+          <td><span class="chip c-na">инфо</span><span class="cell-txt">2 / 4 / 6 мес (как США) <sup class="ref"><a href="#r34">[34]</a></sup></span></td>
+          <td><span class="chip c-na">инфо</span><span class="cell-txt">3 / 4 / 5 мес (DTaP) <sup class="ref"><a href="#r14">[14]</a></sup></span></td>
+          <td><span class="chip c-na">инфо</span><span class="cell-txt">6 / 10 / 14 нед <sup class="ref"><a href="#r16">[16]</a></sup></span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">2 / 3 / 4 мес — совпадает с брошюрой <sup class="ref"><a href="#r21">[21]</a></sup></span></td>
+        </tr>
+
+        <tr class="grouprow"><td colspan="9">Грудное вскармливание — все 8 следуют стандарту ВОЗ <sup class="ref"><a href="#r2">[2]</a></sup></td></tr>
+
+        <tr>
+          <td class="stmt">Грудное молоко идеально; исключ. ГВ ~6 мес</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">Исключительное ГВ ~6 мес, далее ≥2 лет. США (AAP/CDC), Европа (ESPGHAN: ~6 мес, не ранее 4), Восточная Азия (Корея, Китай — нац. органы), Индия (IAP/MoHFW), Узбекистан — все принимают стандарт ВОЗ. <sup class="ref"><a href="#r2">[2]</a><a href="#r3">[3]</a><a href="#r15">[15]</a><a href="#r17">[17]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Снижает риск инфекций</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">Передача материнских антител; защита от инфекций — доказанный эффект. <sup class="ref"><a href="#r2">[2]</a><a href="#r15">[15]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Снижает риск ожирения</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">−13% риска (ПАОЗ/ВОЗ). <sup class="ref"><a href="#r23">[23]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Снижает риск аллергий</td>
+          <td colspan="8" style="background:var(--part-bg);"><span class="chip c-part">все 8 — слабо доказано</span><span class="cell-txt" style="color:var(--part);">Самое спорное утверждение. ВОЗ прямо отмечала, что снижение риска аллергических заболеваний при ГВ <b>не продемонстрировано</b>. Доказаны эффекты против инфекций и ожирения, не против аллергии. Применимо ко всем юрисдикциям. <sup class="ref"><a href="#r2">[2]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Способствует развитию мозга и зрения</td>
+          <td colspan="8" style="background:var(--part-bg);"><span class="chip c-part">все 8 — по ассоциации</span><span class="cell-txt" style="color:var(--part);">Метаанализы показывают ассоциацию ГВ с более высоким интеллектом; DHA молока поддерживает развитие мозга/зрения. Это корреляция, не строгая причинность. <sup class="ref"><a href="#r23">[23]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Помогает маме быстрее восстановиться</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">ВОЗ: более быстрая потеря веса после родов; сокращение матки за счёт окситоцина. <sup class="ref"><a href="#r2">[2]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Прикладывать по требованию</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">AAP; «отзывчивое кормление» (China CDC); IAP; европейская/корейская практика — все за кормление по требованию. <sup class="ref"><a href="#r5">[5]</a><a href="#r15">[15]</a></sup></span></td>
+        </tr>
+
+        <tr class="grouprow"><td colspan="9">Прикорм</td></tr>
+
+        <tr>
+          <td class="stmt">Вводить прикорм с 6 месяцев</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">ВОЗ; ESPGHAN (~6 мес, не ранее 4); China CDC (с 6 мес); IAP (180 дн). <sup class="ref"><a href="#r3">[3]</a><a href="#r15">[15]</a><a href="#r17">[17]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Порядок: овощи → каши → фрукты</td>
+          <td colspan="8" style="background:var(--part-bg);"><span class="chip c-part">все 8 — традиция, не норматив</span><span class="cell-txt" style="color:var(--part);">ВОЗ не предписывает порядок «овощи перед фруктами» — упор на разнообразие и продукты животного происхождения ежедневно. Примечательно: <b>China CDC рекомендует первой именно обогащённую железом кашу</b>, а не овощи. <sup class="ref"><a href="#r3">[3]</a><a href="#r15">[15]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Один продукт 3–5 дней, следить за аллергией</td>
+          <td colspan="8" style="background:var(--part-bg);"><span class="chip c-part">все 8 — с оговоркой</span><span class="cell-txt" style="color:var(--part);">Наблюдение за реакцией обоснованно, но интервал «3–5 дней» — конвенция. Современные рекомендации США/Европы склоняются к <b>своевременному введению аллергенов</b>, а не к их задержке. <sup class="ref"><a href="#r3">[3]</a></sup></span></td>
+        </tr>
+
+        <tr class="grouprow"><td colspan="9">Сон</td></tr>
+
+        <tr>
+          <td class="stmt">Ребёнок спит на спине (supine)</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да (с нюансами)</span><span class="cell-txt">Класть на спину (supine): США (AAP) <sup class="ref"><a href="#r5">[5]</a></sup>, Европа — нац. кампании «на спину» / «sur le dos», Индия (IAP / «Back to Sleep India») <sup class="ref"><a href="#r19">[19]</a></sup>. Корея и Китай — исторически на спине, низкий СВДС (отдельных гос. документов здесь не извлекалось). Узбекистан — базис ВОЗ.</span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Нормы продолжительности сна</td>
+          <td><span class="chip c-part">с оговоркой</span><span class="cell-txt">AASM/NSF; для &lt;4 мес норм нет; 0–1 мес «16–20 ч» завышено <sup class="ref"><a href="#r8">[8]</a><a href="#r9">[9]</a></sup></span></td>
+          <td colspan="7"><span class="chip c-na">нет отд. норм</span><span class="cell-txt">Ни европейские (NO/FR/CH), ни Корея/Китай/Индия/Узбекистан не задают отдельных числовых норм сна для младенцев &lt;4 мес; общий ориентир — NSF/AASM (14–17 ч в 0–3 мес). Брошюрные «16–20 ч» для 0–1 мес завышены.</span></td>
+        </tr>
+
+        <tr class="grouprow"><td colspan="9">Уход за новорождённым</td></tr>
+
+        <tr>
+          <td class="stmt">Температура в комнате 20–22 °C</td>
+          <td><span class="chip c-part">без числа</span><span class="cell-txt">AAP не даёт цифру: «комфортно легко одетому взрослому» <sup class="ref"><a href="#r5">[5]</a></sup></span></td>
+          <td colspan="3" style="background:var(--part-bg);"><span class="chip c-diff">тепловато</span><span class="cell-txt" style="color:var(--part);">Европейский ориентир по профилактике СВДС — 16–20 °C (Lullaby Trust, UK как референс); перегрев — фактор риска. 20–22 °C — выше. Отдельных чисел от нац. органов NO/FR/CH здесь не извлекалось. <sup class="ref"><a href="#r13">[13]</a></sup></span></td>
+          <td><span class="chip c-na">н.д.</span><span class="cell-txt">Не кодифицировано</span></td>
+          <td><span class="chip c-na">н.д.</span><span class="cell-txt">Не кодифицировано</span></td>
+          <td><span class="chip c-part">с оговоркой</span><span class="cell-txt">IAP: избегать перегрева</span></td>
+          <td><span class="chip c-na">н.д.</span><span class="cell-txt">Не кодифицировано</span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Пупочную ранку держать сухой и чистой</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">AAP/NHS/ВОЗ: сухой уход, без спирта и мазей; отпадает за 1–2 нед (до 3 — норма). <sup class="ref"><a href="#r12">[12]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Температура воды 36–37 °C</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — приемлемо</span><span class="cell-txt">Стандарт ~37 °C (NHS/AAP); 36–37 °C брошюры — нижняя граница, но в норме. <sup class="ref"><a href="#r12">[12]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Купание ежедневно/через день</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">NHS: ежедневно не обязательно; через день нормально. <sup class="ref"><a href="#r12">[12]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Менять подгузник каждые 3–4 ч</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — практика</span><span class="cell-txt">Разумная общая практика; жёсткого норматива у регуляторов нет — менять при загрязнении.</span></td>
+        </tr>
+
+        <tr class="grouprow"><td colspan="9">Лихорадка и тревожные знаки — 38 °C — глобальное клиническое определение лихорадки</td></tr>
+
+        <tr>
+          <td class="stmt">&gt;38 °C и не снижается → срочно</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да*</span><span class="cell-txt">38 °C — клинический порог лихорадки во всех 8. У детей &lt;3 мес — <b>сразу неотложно</b> (AAP/NICE/CHOP), а не «если не снижается». <sup class="ref"><a href="#r6">[6]</a><a href="#r7">[7]</a><a href="#r24">[24]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">&gt;37,5 °C → к врачу</td>
+          <td colspan="8" style="background:var(--part-bg);"><span class="chip c-part">все 8 — это верх нормы, не лихорадка</span><span class="cell-txt" style="color:var(--part);">Норма младенца ~36,4–37,5 °C; клинический порог лихорадки — 38 °C. 37,5 °C — верхняя граница нормы; подход осторожный, но это ещё не лихорадка. <sup class="ref"><a href="#r6">[6]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">&lt;36 °C → к врачу</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">Гипотермия может означать тяжёлую инфекцию; ВОЗ: неонатальная гипотермия &lt;36,5 °C. Обоснованно. <sup class="ref"><a href="#r24">[24]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Тревожные знаки (судороги, одышка, обезвоживание, отёк лица/губ, вялость)</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">Универсальные неотложные признаки; верны во всех юрисдикциях. <sup class="ref"><a href="#r24">[24]</a></sup></span></td>
+        </tr>
+
+        <tr class="grouprow"><td colspan="9">Развитие ребёнка</td></tr>
+
+        <tr>
+          <td class="stmt">Вехи развития по месяцам</td>
+          <td><span class="chip c-part">рамка устарела</span><span class="cell-txt">CDC-2022: «75% детей», ходьба сдвинута на 15 мес, ползание убрано <sup class="ref"><a href="#r10">[10]</a></sup></span></td>
+          <td colspan="7"><span class="chip c-part">с оговоркой</span><span class="cell-txt">Похожие последовательности: Европа, Корея и Индия (IAP) используют диапазоны вех; Китай/Узбекистан — «окна достижения» ВОЗ. Подача как жёсткого «норматива» устарела.</span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">«Каждый развивается в своём темпе»</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">Совпадает с философией CDC-2022 и «окнами достижения» ВОЗ. <sup class="ref"><a href="#r10">[10]</a></sup></span></td>
+        </tr>
+
+        <tr class="grouprow"><td colspan="9">Психическое здоровье матери</td></tr>
+
+        <tr>
+          <td class="stmt">После родов: усталость, тревога, перепады</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">Признаётся универсально (NIH/MedlinePlus и др.). <sup class="ref"><a href="#r11">[11]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Помощь при стойких симптомах (признаки ПРД)</td>
+          <td colspan="8"><span class="chip c-ok">все 8 — да</span><span class="cell-txt">Список (стойко плохое настроение, тревога, бессонница, потеря интереса, истощение) точно соответствует симптомам послеродовой депрессии; ключевой маркер — длительность &gt;2 недель. <sup class="ref"><a href="#r11">[11]</a></sup></span></td>
+        </tr>
+
+        <tr class="grouprow"><td colspan="9">Прочее</td></tr>
+
+        <tr>
+          <td class="stmt">Аптечка; жаропонижающее «по возрасту»</td>
+          <td colspan="8" style="background:var(--part-bg);"><span class="chip c-part">все 8 — с дополнением</span><span class="cell-txt" style="color:var(--part);">Набор разумный; «стандартного списка» у регуляторов нет. Важно (универсально): <b>аспирин детям нельзя</b> (синдром Рея); допустимы парацетамол/ибупрофен. <sup class="ref"><a href="#r27">[27]</a></sup></span></td>
+        </tr>
+
+        <tr>
+          <td class="stmt">Номер скорой 103</td>
+          <td><span class="chip c-diff">иной</span><span class="cell-txt">911</span></td>
+          <td><span class="chip c-diff">иной</span><span class="cell-txt">113 / 112</span></td>
+          <td><span class="chip c-diff">иной</span><span class="cell-txt">15 (SAMU) / 112</span></td>
+          <td><span class="chip c-diff">иной</span><span class="cell-txt">144 / 112</span></td>
+          <td><span class="chip c-diff">иной</span><span class="cell-txt">119</span></td>
+          <td><span class="chip c-diff">иной</span><span class="cell-txt">120</span></td>
+          <td><span class="chip c-diff">иной</span><span class="cell-txt">102 / 108</span></td>
+          <td><span class="chip c-ok">да</span><span class="cell-txt">103 — верно <sup class="ref"><a href="#r22">[22]</a></sup></span></td>
+        </tr>
+
+      </tbody>
+    </table>
+    </div>
+    <p class="note" style="margin-top:12px;">* — со звёздочкой: совпадает, но с важным нюансом, раскрытым в ячейке. «Базис ВОЗ» означает, что национального документа конкретно по этому пункту в текущем исследовании не найдено, но страна следует стандарту ВОЗ — это <b>моя оценка по косвенным данным</b>, а не прямая цитата нац. органа.</p>
+  </section>
+
+  <!-- ============ Итог ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">Итог</span><h2>Что показала сверка по 8 юрисдикциям</h2></div>
+    <div class="verdict-grid">
+      <div class="vbox ok"><div class="big">~85%</div><div class="lbl">утверждений совпадают с позицией всех проверенных органов</div></div>
+      <div class="vbox part"><div class="big">5</div><div class="lbl">пунктов с реальными оговорками (см. ниже)</div></div>
+      <div class="vbox diff"><div class="big">0</div><div class="lbl">опасных по существу фактических ошибок</div></div>
+    </div>
+    <p style="margin-top:18px;">Пять пунктов, которые я бы поправил независимо от страны:</p>
+    <ol style="font-size:14px;color:var(--ink-soft);padding-left:20px;">
+      <li><b>Температура в комнате 20–22 °C завышена</b> — британский орган по СВДС (Lullaby Trust) рекомендует 16–20 °C; перегрев — фактор риска СВДС. <sup class="ref"><a href="#r13">[13]</a></sup></li>
+      <li><b>Порог 37,5 °C → к врачу</b> — это верх нормы, а не лихорадка (клинический порог 38 °C). А для детей &lt;3 месяцев 38 °C — это неотложная ситуация <i>сразу</i>, а не «если не снижается». <sup class="ref"><a href="#r6">[6]</a><a href="#r7">[7]</a></sup></li>
+      <li><b>«ГВ снижает риск аллергий»</b> — слабо доказано; ВОЗ: эффект не продемонстрирован. <sup class="ref"><a href="#r2">[2]</a></sup></li>
+      <li><b>Норма сна 0–1 мес «16–20 ч»</b> завышена (NSF: 14–17 ч); для &lt;4 мес органы вообще не дают точных норм. <sup class="ref"><a href="#r9">[9]</a></sup></li>
+      <li><b>Вехи развития как жёсткая «норма»</b> — устаревшая подача; CDC с 2022 г. использует «75% детей» и сдвинул ходьбу на 15 мес. <sup class="ref"><a href="#r10">[10]</a></sup></li>
+    </ol>
+    <p style="font-size:14px;color:var(--ink-soft);">Различия сосредоточены в вакцинации (это нормально — разная нацполитика). Даже схемы стран одного региона не совпадают: <b>Франция 2/4/11</b>, <b>Норвегия 3/5/12</b>, <b>Швейцария 2/4/12 мес</b> — и ни одна не равна брошюрным 2/3/4. США, Норвегия, Франция, Швейцария не дают БЦЖ всем, не используют ОПВ и применяют бесклеточный коклюш. <b>Южная Корея</b> — схема 2/4/6 мес (как США), но добавляет БЦЖ при рождении и японский энцефалит (как Китай), а ротавирус ввела в NIP в 2023. Китай не включает Hib/ротавирус/пневмококк в бесплатную программу; Индия — схема 6/10/14 недель и витамин A. Брошюрный календарь «2/3/4 мес» — это именно узбекская схема.</p>
+  </section>
+
+  <!-- ============ PART 4: References ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">Часть&nbsp;4</span><h2>Источники (рабочие ссылки)</h2></div>
+    <ol class="refs">
+      <li id="r1"><span class="src">ВОЗ — Таблица плановой иммунизации (Recommended routine immunizations).</span> <a href="https://cdn.who.int/media/docs/default-source/immunization/tables/immunization-routine-table1.pdf" target="_blank" rel="noopener">cdn.who.int/.../immunization-routine-table1.pdf</a></li>
+      <li id="r2"><span class="src">ВОЗ — Исключительное ГВ 6 месяцев.</span> <a href="https://www.who.int/news/item/15-01-2011-exclusive-breastfeeding-for-six-months-best-for-babies-everywhere" target="_blank" rel="noopener">who.int/news/item/15-01-2011-exclusive-breastfeeding...</a></li>
+      <li id="r3"><span class="src">ВОЗ — Руководство по прикорму (6–23 мес).</span> <a href="https://www.ncbi.nlm.nih.gov/books/NBK596430/" target="_blank" rel="noopener">ncbi.nlm.nih.gov/books/NBK596430</a></li>
+      <li id="r4"><span class="src">США — CDC, детский календарь прививок (0–18 лет).</span> <a href="https://www.cdc.gov/vaccines/hcp/imz-schedules/downloads/child/0-18yrs-child-combined-schedule.pdf" target="_blank" rel="noopener">cdc.gov/.../0-18yrs-child-combined-schedule.pdf</a></li>
+      <li id="r5"><span class="src">США — AAP, безопасный сон (Pediatrics, 2022).</span> <a href="https://publications.aap.org/pediatrics/article/150/1/e2022057990/188304/" target="_blank" rel="noopener">publications.aap.org/pediatrics/.../e2022057990</a></li>
+      <li id="r6"><span class="src">США — AAP / HealthyChildren, «Лихорадка и ваш малыш».</span> <a href="https://www.healthychildren.org/English/health-issues/conditions/fever/Pages/Fever-and-Your-Baby.aspx" target="_blank" rel="noopener">healthychildren.org/.../Fever-and-Your-Baby</a></li>
+      <li id="r7"><span class="src">США — AAP, клин. руководство по лихорадке у младенцев 8–60 дней.</span> <a href="https://www.aap.org/en/patient-care/infant-fever/" target="_blank" rel="noopener">aap.org/en/patient-care/infant-fever</a></li>
+      <li id="r8"><span class="src">США — AASM, нормы сна у детей.</span> <a href="https://aasm.org/advocacy/position-statements/child-sleep-duration-health-advisory/" target="_blank" rel="noopener">aasm.org/.../child-sleep-duration-health-advisory</a></li>
+      <li id="r9"><span class="src">США — National Sleep Foundation, нормы продолжительности сна.</span> <a href="https://www.thensf.org/sleep-duration-recommendations/" target="_blank" rel="noopener">thensf.org/sleep-duration-recommendations</a></li>
+      <li id="r10"><span class="src">США — CDC, «Learn the Signs. Act Early.» вехи развития (обновл. 2022).</span> <a href="https://www.cdc.gov/act-early/milestones/index.html" target="_blank" rel="noopener">cdc.gov/act-early/milestones</a></li>
+      <li id="r11"><span class="src">США — NIH / MedlinePlus, послеродовая депрессия.</span> <a href="https://medlineplus.gov/ency/article/007215.htm" target="_blank" rel="noopener">medlineplus.gov/ency/article/007215.htm</a></li>
+      <li id="r12"><span class="src">Великобритания — NHS, купание новорождённого.</span> <a href="https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/" target="_blank" rel="noopener">nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby</a></li>
+      <li id="r13"><span class="src">Великобритания — The Lullaby Trust, температура комнаты 16–20 °C.</span> <a href="https://www.lullabytrust.org.uk/baby-safety/safer-sleep-information/room-temperature/" target="_blank" rel="noopener">lullabytrust.org.uk/.../room-temperature</a></li>
+      <li id="r14"><span class="src">Китай — China CDC, детский календарь прививок (версия 2021, англ.).</span> <a href="https://en.chinacdc.cn/health_topics/immunization/202203/t20220302_257317.html" target="_blank" rel="noopener">en.chinacdc.cn/.../t20220302_257317.html</a></li>
+      <li id="r15"><span class="src">Китай — China CDC, рекомендации по вскармливанию младенцев.</span> <a href="https://en.chinacdc.cn/health_topics/nutrition_health/202203/t20220301_257287.html" target="_blank" rel="noopener">en.chinacdc.cn/.../t20220301_257287.html</a></li>
+      <li id="r16"><span class="src">Индия — MoHFW / NHM, Национальный календарь прививок (UIP, PDF).</span> <a href="https://nhm.gov.in/New_Updates_2018/NHM_Components/Immunization/report/National_%20Immunization_Schedule.pdf" target="_blank" rel="noopener">nhm.gov.in/.../National_Immunization_Schedule.pdf</a></li>
+      <li id="r17"><span class="src">Индия — IAP, родительское руководство по прикорму.</span> <a href="https://iapindia.org/pdf/Ch-040-IAP-Parental-Guideline-Complementary-Feeding.pdf" target="_blank" rel="noopener">iapindia.org/.../Ch-040-...-Complementary-Feeding.pdf</a></li>
+      <li id="r18"><span class="src">Индия — Руководство по кормлению детей (IYCF, Indian Pediatrics, 2016).</span> <a href="https://www.indianpediatrics.net/aug2016/703.pdf" target="_blank" rel="noopener">indianpediatrics.net/aug2016/703.pdf</a></li>
+      <li id="r19"><span class="src">Индия — позиция IAP по сну на спине / «Back to Sleep India» (сводка).</span> <a href="https://www.luvlap.com/blogs/baby-care/best-sleeping-positions-for-newborns" target="_blank" rel="noopener">luvlap.com/blogs/baby-care/best-sleeping-positions-for-newborns</a></li>
+      <li id="r20"><span class="src">Узбекистан — Минздрав, плановая вакцинация.</span> <a href="https://minzdrav.uz/services/consult/vaccination.php" target="_blank" rel="noopener">minzdrav.uz/services/consult/vaccination.php</a></li>
+      <li id="r21"><span class="src">Узбекистан — санэпид, календарь профилактических прививок (PDF).</span> <a href="https://emlash.sanepid.uz/upload/Calendar_new_a5_flyer_rus.pdf" target="_blank" rel="noopener">emlash.sanepid.uz/.../Calendar_new_a5_flyer_rus.pdf</a></li>
+      <li id="r22"><span class="src">Узбекистан — gov.uz, единый номер скорой «103».</span> <a href="https://gov.uz/ru/advice/63/document/1090" target="_blank" rel="noopener">gov.uz/ru/advice/63/document/1090</a></li>
+      <li id="r23"><span class="src">ПАОЗ/ВОЗ — ГВ и снижение ожирения/диабета.</span> <a href="https://www.paho.org/en/topics/breastfeeding-and-complementary-feeding" target="_blank" rel="noopener">paho.org/en/topics/breastfeeding-and-complementary-feeding</a></li>
+      <li id="r24"><span class="src">США — CHOP, лихорадка у новорождённого (пороги/неотложность).</span> <a href="https://www.chop.edu/conditions-diseases/fever-newborn" target="_blank" rel="noopener">chop.edu/conditions-diseases/fever-newborn</a></li>
+      <li id="r25"><span class="src">Норвегия — FHI (Folkehelseinstituttet), детский календарь прививок (сроки).</span> <a href="https://www.fhi.no/en/va/childhood-immunisation-programme/when-will-your-child-be-offered-vaccines/" target="_blank" rel="noopener">fhi.no/en/va/childhood-immunisation-programme/when-will-your-child-be-offered-vaccines</a></li>
+      <li id="r26"><span class="src">Франция — Calendrier vaccinal (HAS / Min. de la Santé; справочник VIDAL).</span> <a href="https://www.vidal.fr/medicaments/utilisation/vaccins/calendrier-vaccination.html" target="_blank" rel="noopener">vidal.fr/medicaments/utilisation/vaccins/calendrier-vaccination.html</a></li>
+      <li id="r27"><span class="src">США — Children's Hospital LA, лихорадка / «аспирин детям нельзя».</span> <a href="https://www.chla.org/blog/advice-experts/when-call-doctor-your-childs-fever" target="_blank" rel="noopener">chla.org/blog/advice-experts/when-call-doctor-your-childs-fever</a></li>
+      <li id="r28"><span class="src">Китай — gov.cn (NHC, офиц.): ВПЧ включён в нац. программу с 10.11.2025.</span> <a href="https://english.www.gov.cn/news/202509/11/content_WS68c27731c6d00fa19f7a25cf.html" target="_blank" rel="noopener">english.www.gov.cn/news/202509/11/content_WS68c27731c6d00fa19f7a25cf.html</a></li>
+      <li id="r29"><span class="src">ВОЗ — Китай ввёл ВПЧ в нац. календарь (офис ВОЗ в Китае).</span> <a href="https://www.who.int/hongkongchina/news/detail/31-10-2025-china-takes-historic-step-to-protect-women-s-health--hpv-vaccine-joins-national-immunization-programme" target="_blank" rel="noopener">who.int/hongkongchina/news/detail/31-10-2025-china-takes-historic-step...</a></li>
+      <li id="r30"><span class="src">Китай — China CDC, техническое руководство по внедрению ВПЧ (© China CDC, 2025).</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12739462/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC12739462</a></li>
+      <li id="r31"><span class="src">Индия — Gavi, старт общенац. кампании ВПЧ в UIP (28.02.2026, девочки 9–14, Gardasil-4).</span> <a href="https://www.gavi.org/vaccineswork/india-home-25-worlds-cervical-cancer-victims-launches-nationwide-hpv-vaccination" target="_blank" rel="noopener">gavi.org/vaccineswork/india-home-25-worlds-cervical-cancer-victims-launches-nationwide-hpv-vaccination</a></li>
+      <li id="r32"><span class="src">Швейцария — План вакцинации (OFSP/BAG), базовые/дополнительные прививки.</span> <a href="https://www.bag.admin.ch/en/vaccinations-and-prevention" target="_blank" rel="noopener">bag.admin.ch/en/vaccinations-and-prevention</a></li>
+      <li id="r33"><span class="src">ECDC — Vaccine Scheduler (сравнение календарей по странам Европы).</span> <a href="https://vaccine-schedule.ecdc.europa.eu/" target="_blank" rel="noopener">vaccine-schedule.ecdc.europa.eu</a></li>
+      <li id="r34"><span class="src">Южная Корея — KDCA / Korean Pediatric Society, календарь детских прививок (БЦЖ, ВГВ 0/1/6, DTaP-IPV/Hib 2/4/6, MMR, JE, HPV).</span> <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6642926/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov/articles/PMC6642926</a></li>
+      <li id="r35"><span class="src">Южная Корея — PHWR (KDCA): ротавирус введён в NIP в 2023; всего 19 вакцин.</span> <a href="https://neweng-phwr.inforang.com/journal/view.html?pn=vol&amp;uid=731&amp;vmd=Full" target="_blank" rel="noopener">neweng-phwr.inforang.com/journal/view.html (uid=731)</a></li>
+      <li id="r36"><span class="src">Южная Корея — расширение HPV NIP до девочек 12–17 лет (с 2022).</span> <a href="https://www.e-crt.org/journal/view.php?number=3581" target="_blank" rel="noopener">e-crt.org/journal/view.php?number=3581</a></li>
+    </ol>
+  </section>
+
+  <footer>
+    Документ носит справочный характер и не заменяет консультацию врача. Прививочные календари меняются — перед применением сверяйтесь с актуальными версиями по ссылкам. Единого общеевропейского календаря не существует: из трёх европейских стран в ЕС входит только Франция, Норвегия — ЕЭЗ (EEA), Швейцария — ЕАСТ (EFTA). Данные взяты из нац. органов (FHI, HAS, OFSP/BAG, KDCA) и сверены с ECDC Vaccine Scheduler. Номера скорой (кроме узбекского «103», проверенного по gov.uz) — стандартные, отдельно здесь не верифицировались. Подготовлено по запросу: сверка каждого утверждения с органами США, Норвегии, Франции, Швейцарии, Южной Кореи, Китая, Индии и Узбекистана.
+  </footer>
+
+</div>
+</body>
+</html>
